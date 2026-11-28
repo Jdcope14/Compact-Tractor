@@ -1,0 +1,65 @@
+baseURL = "https://tractor-ref.pages.dev/"   # change to your real domain in Week 1
+languageCode = "en-us"
+title = "Compact Tractor  Guide"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+description = "Loader lift, PTO horsepower and hitch fit tables for sub-compact and compact tractors up to 60 HP."
+contactEmail = "corrections@example.com"   # change me
+
+# Friendly table headings. Any column not listed falls back to an auto-generated label.
+[params.labels]
+hp_class = "HP class"
+hp_min = "HP min"
+hp_max = "HP max"
+implement_type = "Type"
+item = "Implement"
+hitch_type = "Mount"
+hitch_cat = "Hitch / frame"
+ssqa_available = "SSQA"
+weight_lb_min = "Weight min (lb)"
+weight_lb_max = "Weight max (lb)"
+min_pto_hp = "Min PTO HP"
+needs_loader = "Needs loader"
+notes = "Notes"
+last_checked = "Checked"
+tractor_class_example = "Tractor class"
+lift_pivot_lb = "Lift at pivot (lb)"
+lift_24in_lb = "Lift at 24 in. (lb)"
+loader_mount = "Loader mount"
+attachment = "Attachment"
+attachment_weight_lb = "Attachment weight (lb)"
+payload_at_24in_lb = "Payload left at 24 in. (lb)"
+margin_note = "Margin note"
+ballast_note = "Ballast"
+
+[[menus.main]]
+name = "Implement fit"
+pageRef = "/implements"
+weight = 10
+[[menus.main]]
+name = "Loader lift"
+pageRef = "/loader-lift"
+weight = 20
+[[menus.main]]
+name = "Maintenance"
+pageRef = "/maintenance"
+weight = 30
+[[menus.main]]
+name = "Manuals & parts"
+pageRef = "/manuals-parts"
+weight = 40
+[[menus.main]]
+name = "Glossary"
+pageRef = "/glossary"
+weight = 50
+
+[[menus.footer]]
+name = "About & contact"
+pageRef = "/about"
+weight = 10
+[[menus.footer]]
+name = "Disclosure & privacy"
+pageRef = "/disclosure"
+weight = 20

@@ -1,0 +1,76 @@
+{{- /*
+  Usage: {{< csvtable file="data/implements.csv" caption="Implements by HP class" >}}
+  - Reads a CSV from /assets. First row = column names.
+  - Hides private columns (id, source, affiliate_url) from the page.
+  - Turns affiliate_url into a "Check price" link column.
+  - Recomputes payload_at_24in_lb = lift_24in_lb - attachment_weight_lb.
+  - FAILS THE BUILD on non-numeric numbers or missing/invalid last_checked dates.
+  - Shows a visible warning while any row's source starts with VERIFY.
+*/ -}}
+{{- $file := .Get "file" -}}
+{{- $res := resources.Get $file -}}
+{{- if not $res }}{{ errorf "csvtable: %q not found under assets/" $file }}{{ end -}}
+{{- $rows := transform.Unmarshal $res -}}
+{{- $head := index $rows 0 -}}
+{{- $body := after 1 $rows -}}
+{{- $private := slice "id" "source" "affiliate_url" -}}
+{{- $numeric := slice "hp_min" "hp_max" "weight_lb_min" "weight_lb_max" "min_pto_hp" "lift_pivot_lb" "lift_24in_lb" "attachment_weight_lb" -}}
+{{- $labels := site.Params.labels -}}
+{{- $hasAff := in $head "affiliate_url" -}}
+{{- $newest := "" -}}
+{{- $unverified := false -}}
+{{- $recs := slice -}}
+
+{{- range $n, $row := $body -}}
+  {{- $r := dict -}}
+  {{- range $i, $h := $head -}}{{- $r = merge $r (dict $h (index $row $i)) -}}{{- end -}}
+  {{- range $col := $numeric -}}
+    {{- with index $r $col -}}
+      {{- if not (findRE `^\d+$` .) -}}{{ errorf "csvtable %s, data row %d: column %q has non-numeric value %q" $file (add $n 1) $col . }}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lc := index $r "last_checked" | default "" -}}
+  {{- if not (findRE `^\d{4}-\d{2}-\d{2}$` $lc) -}}{{ errorf "csvtable %s, data row %d: last_checked must be YYYY-MM-DD (got %q)" $file (add $n 1) $lc }}{{- end -}}
+  {{- if gt $lc $newest }}{{ $newest = $lc }}{{ end -}}
+  {{- if hasPrefix (index $r "source" | default "") "VERIFY" }}{{ $unverified = true }}{{ end -}}
+  {{- if and (isset $r "attachment_weight_lb") (isset $r "lift_24in_lb") -}}
+    {{- $r = merge $r (dict "payload_at_24in_lb" (sub (int (index $r "lift_24in_lb")) (int (index $r "attachment_weight_lb")))) -}}
+  {{- end -}}
+  {{- $recs = $recs | append $r -}}
+{{- end -}}
+
+{{- if $unverified }}{{ warnf "csvtable: %s still has VERIFY rows (sample data, not yet checked)" $file }}{{ end -}}
+
+{{ if $unverified }}<p class="callout draft"><strong>Sample data, not yet verified.</strong> These rows are placeholders. Do not publish this page until every row has a real source.</p>{{ end }}
+<div class="table-wrap" tabindex="0" role="region" aria-label="{{ .Get "caption" | default "Data table" }}">
+  <table>
+    {{ with .Get "caption" }}<caption>{{ . }}</caption>{{ end }}
+    <thead>
+      <tr>
+        {{- range $head }}{{ if not (in $private .) }}
+        <th scope="col"{{ if in $numeric . }} class="num"{{ end }}>{{ with index $labels . }}{{ . }}{{ else }}{{ . | humanize }}{{ end }}</th>
+        {{- end }}{{ end }}
+        {{- if $hasAff }}<th scope="col">Where to buy</th>{{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $recs }}
+      {{- $r := . }}
+      <tr>
+        {{- range $head }}{{ if not (in $private .) }}
+        {{- $v := index $r . -}}
+        {{- if eq . "payload_at_24in_lb" }}
+        <td class="num margin{{ if lt (int $v) 0 }} over{{ end }}">{{ $v }}</td>
+        {{- else }}
+        <td{{ if in $numeric . }} class="num"{{ end }}>{{ $v }}</td>
+        {{- end }}
+        {{- end }}{{ end }}
+        {{- if $hasAff }}
+        <td>{{ with index $r "affiliate_url" }}<a href="{{ . }}" rel="sponsored nofollow noopener" target="_blank">Check price</a>{{ else }}<span class="muted">n/a</span>{{ end }}</td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>
+<p class="verified">Last verified: {{ time.Format "January 2006" (time.AsTime $newest) }}</p>

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ if .Params.affiliate }}{{ partial "disclosure-line.html" . }}{{ end }}
+  {{ .Content }}
+  {{ if .Params.safety }}{{ partial "safety-note.html" . }}{{ end }}
+</article>
+{{ end }}

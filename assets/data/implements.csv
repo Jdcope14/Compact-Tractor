@@ -1,0 +1,11 @@
+id,hp_class,hp_min,hp_max,implement_type,item,hitch_type,hitch_cat,ssqa_available,weight_lb_min,weight_lb_max,min_pto_hp,needs_loader,notes,affiliate_url,last_checked,source
+impl-001,Sub-compact,15,25,Mower,48 in. finish mower (3-pt),3-point,Cat 1,no,180,260,12,no,Light-duty grass only; check PTO speed (540 rpm),,2026-11-25,VERIFY mfr spec sheet
+impl-002,Sub-compact,15,25,Box blade,48 in. box blade,3-point,Cat 1,no,250,350,12,no,Often needs added rear ballast to bite,,2026-11-25,VERIFY mfr spec sheet
+impl-003,Sub-compact,15,25,Loader bucket,48 in. bucket,Loader mount,Brand-specific,yes,140,200,0,yes,Confirm loader frame mount before buying,,2026-11-25,VERIFY mfr spec sheet
+impl-004,Compact,25,40,Rotary cutter,60 in. rotary cutter (3-pt),3-point,Cat 1,no,380,550,20,no,Check shaft rating and slip clutch,,2026-11-25,VERIFY mfr spec sheet
+impl-005,Compact,25,40,Tiller,60 in. rear tine tiller,3-point,Cat 1,no,450,650,22,no,Match tiller HP rating to PTO HP not engine HP,,2026-11-25,VERIFY mfr spec sheet
+impl-006,Compact,25,40,Pallet forks,42 in. pallet forks,Loader mount,SSQA,yes,180,280,0,yes,Check fork rating vs loader lift at 24 in.,,2026-11-25,VERIFY mfr spec sheet
+impl-007,Compact,25,40,Post hole digger,Post hole digger w/ 9 in. auger,3-point,Cat 1,no,170,260,18,no,Use correct PTO shaft and shear pin,,2026-11-25,VERIFY mfr spec sheet
+impl-008,Mid-compact,40,60,Box blade,72 in. box blade,3-point,Cat 1,no,450,650,30,no,Verify Cat 1 vs Cat 1N or Cat 2 at upper HP range,,2026-11-25,VERIFY mfr spec sheet
+impl-009,Mid-compact,40,60,Rotary cutter,72 in. rotary cutter,3-point,Cat 1,no,600,850,35,no,Check max PTO HP on the cutter gearbox,,2026-11-25,VERIFY mfr spec sheet
+impl-010,Mid-compact,40,60,Grapple,Root grapple 60 in.,Loader mount,SSQA,yes,350,550,0,yes,Heavy and forward-weighted; check margin first,,2026-11-25,VERIFY mfr spec sheet

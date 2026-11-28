@@ -1,0 +1,11 @@
+id,hp_class,tractor_class_example,lift_pivot_lb,lift_24in_lb,loader_mount,attachment,attachment_weight_lb,payload_at_24in_lb,margin_note,ballast_note,notes,affiliate_url,last_checked,source
+lf-001,Sub-compact (<25 HP),~20 HP class,800,600,Brand-specific,48 in. bucket,170,,Payload shrinks quickly with heavy attachments,Rear ballast usually needed,Ratings vary by lift height,,2026-11-25,VERIFY loader manual
+lf-002,Sub-compact (<25 HP),~20 HP class,800,600,Brand-specific,Pallet forks 36 in.,150,,Load center shifts forward on forks,Rear ballast usually needed,Keep loads low and close,,2026-11-25,VERIFY loader manual
+lf-003,Sub-compact (<25 HP),~24 HP class,950,720,Brand-specific,54 in. bucket,200,,Wet material adds weight fast,Rear ballast usually needed,,,2026-11-25,VERIFY loader manual
+lf-004,Compact (25-40 HP),~30 HP class,1300,1000,Brand-specific,60 in. bucket,280,,Confirm bucket weight on tag,Use ballast box or filled tires per manual,,,2026-11-25,VERIFY loader manual
+lf-005,Compact (25-40 HP),~30 HP class,1300,1000,SSQA,Pallet forks 42 in.,230,,Check fork rating separately,Use ballast box or filled tires per manual,,,2026-11-25,VERIFY loader manual
+lf-006,Compact (25-40 HP),~38 HP class,1600,1250,SSQA,66 in. bucket,320,,Heaped loads can exceed rating,Use ballast box or filled tires per manual,,,2026-11-25,VERIFY loader manual
+lf-007,Mid-compact (40-60 HP),~45 HP class,2200,1750,SSQA,72 in. bucket,400,,Dense material (gravel) limits bucket fill,Rear ballast strongly recommended,,,2026-11-25,VERIFY loader manual
+lf-008,Mid-compact (40-60 HP),~45 HP class,2200,1750,SSQA,Root grapple 60 in.,450,,Grapples carry unbalanced loads,Rear ballast strongly recommended,,,2026-11-25,VERIFY loader manual
+lf-009,Mid-compact (40-60 HP),~55 HP class,2700,2150,SSQA,Pallet forks 48 in.,260,,Check max fork load rating too,Rear ballast strongly recommended,,,2026-11-25,VERIFY loader manual
+lf-010,Mid-compact (40-60 HP),~55 HP class,2700,2150,SSQA,84 in. bucket,500,,Wide buckets raise tip-over risk on slopes,Rear ballast strongly recommended,,,2026-11-25,VERIFY loader manual
