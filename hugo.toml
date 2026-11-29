@@ -1,4 +1,4 @@
-baseURL = "https://tractor-ref.pages.dev/"   # change to your real domain in Week 1
+baseURL = "https://compact-tractor-services.pages.dev/"
 languageCode = "en-us"
 title = "Compact Tractor  Guide"
 enableRobotsTXT = true
